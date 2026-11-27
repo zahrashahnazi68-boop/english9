@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English 9 | انگلیسی نهم</title>
+<style>
+:root{--bg:#0c1024;--panel:#171d3b;--panel2:#20284c;--ink:#f6f7ff;--muted:#b8c1e6;--a:#8b7cff;--b:#26d9c2;--c:#ffcb68;--pink:#ff78ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#27346a 0,transparent 30%),radial-gradient(circle at 90% 10%,#492c67 0,transparent 28%),var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{padding:28px 5vw 18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.logo{font-weight:900;letter-spacing:.5px;color:var(--b)}.tag{background:#ffffff15;border:1px solid #ffffff25;border-radius:30px;padding:5px 13px;color:var(--muted);font-size:13px}
+h1{font-size:clamp(30px,5vw,54px);line-height:1.25;margin:24px 0 8px}h1 span{color:var(--b)}.sub{color:var(--muted);max-width:720px}
+main{max-width:1120px;margin:auto;padding:10px 5vw 60px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.stat,.card,.lesson,.quizbox{background:linear-gradient(145deg,#20284c,#151a35);border:1px solid #ffffff18;border-radius:20px;padding:17px;box-shadow:0 12px 35px #0002}.stat b{font-size:24px;color:var(--c);display:block}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.navbtn,button{border:0;border-radius:12px;padding:10px 15px;background:var(--panel2);color:var(--ink);font:inherit;cursor:pointer}.navbtn.active,button.primary{background:linear-gradient(100deg,var(--a),#5c9cff);font-weight:bold}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin:26px 0 12px}.section-title h2{margin:0;font-size:24px}.muted{color:var(--muted);font-size:14px}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.unit{position:relative;overflow:hidden;cursor:pointer;transition:.2s}.unit:hover{transform:translateY(-4px);border-color:#8b7cff}.unit .num{font-size:12px;color:var(--b);font-weight:bold}.unit h3{margin:4px 0}.unit p{color:var(--muted);font-size:14px;margin:0}.emoji{font-size:30px;float:left}
+.panel{display:none}.panel.show{display:block}.back{margin-bottom:12px}.lesson h2{margin-top:0}.wordgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px}.word{background:#ffffff0c;border:1px solid #ffffff14;border-radius:12px;padding:10px}.word b{color:var(--b);direction:ltr;display:block;text-align:left}.word small{color:var(--muted)}
+.pill{display:inline-block;background:#ffffff12;border-radius:20px;padding:3px 10px;color:var(--c);font-size:12px}.example{background:#0c122a;border-right:3px solid var(--pink);padding:12px;border-radius:10px;margin:10px 0;direction:ltr;text-align:left}
+.quizbox{margin-top:15px}.q{padding:12px 0;border-bottom:1px solid #ffffff18}.q:last-child{border:0}.q p{margin:0 0 8px}.opts{display:flex;gap:8px;flex-wrap:wrap}.opts button{background:#ffffff12}.opts button.correct{background:#147d68}.opts button.wrong{background:#9d385c}.feedback{font-size:13px;color:var(--muted);min-height:22px}
+input{background:#0c122a;border:1px solid #ffffff25;border-radius:10px;padding:11px;color:white;font:inherit;width:100%;margin:6px 0 12px}
+footer{text-align:center;color:var(--muted);padding:30px;font-size:13px}
+@media(max-width:560px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.section-title{align-items:start}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="logo">✦ ENGLISH 9</div><div class="tag">نسخه‌ی دانش‌آموزی • پایه نهم</div></div>
+<h1>انگلیسی نهم،<br><span>با حال و هوای خودت!</span></h1>
+<p class="sub">واژگان، گرامر، مکالمه و تمرین‌های تعاملی شش درس کتاب را یک‌جا مرور کن. هر روز چند دقیقه تمرین؛ قدم‌به‌قدم قوی‌تر شو.</p>
+</header>
+<main>
+<div class="stats"><div class="stat"><b>۶</b>درس اصلی</div><div class="stat"><b>۴</b>بخش یادگیری</div><div class="stat"><b>∞</b>تمرین دوباره</div></div>
+<nav><button class="navbtn active" data-tab="home">خانه</button><button class="navbtn" data-tab="vocab">واژگان سریع</button><button class="navbtn" data-tab="grammar">گرامر خلاصه</button><button class="navbtn" data-tab="quiz">آزمون ترکیبی</button></nav>
+<section id="home" class="panel show">
+<div class="section-title"><h2>نقشه‌ی درس‌ها</h2><span class="muted">برای دیدن آموزش هر درس، روی کارت بزن</span></div>
+<div class="units" id="units"></div>
+</section>
+<section id="lesson" class="panel"><button class="back" onclick="showTab('home')">← برگشت به درس‌ها</button><div id="lessonContent"></div></section>
+<section id="vocab" class="panel"><div class="section-title"><h2>واژگان پرتکرار</h2><span class="muted">معنی‌ها را مرور کن</span></div><div class="wordgrid" id="allWords"></div></section>
+<section id="grammar" class="panel"><div class="section-title"><h2>گرامر در یک نگاه</h2><span class="muted">خلاصه‌ی نکته‌ها با مثال</span></div><div id="grammarCards" class="units"></div></section>
+<section id="quiz" class="panel"><div class="section-title"><h2>چالش انگلیسی نهم</h2><span class="muted">پاسخ درست را انتخاب کن</span></div><div class="quizbox" id="quizArea"></div><button class="primary" onclick="restartQuiz()">شروع دوباره</button></section>
+</main><footer>ساخته‌شده برای یادگیری و تمرین • محتوای آموزشیِ خلاصه و تألیفی؛ برای جزئیات نهایی با کتاب درسی تطبیق بده.</footer>
+<script>
+const lessons=[
+{n:1,title:"Personality",fa:"شخصیت",emoji:"🧠",topic:"توصیف ویژگی‌های شخصیتی",words:[["kind","مهربان"],["careful","مراقب / بااحتیاط"],["lazy","تنبل"],["hard-working","پرتلاش"],["honest","راستگو"],["funny","بامزه"],["shy","خجالتی"],["patient","صبور"]],grammar:"صفات برای توصیف افراد به‌کار می‌روند. برای پرسیدن درباره‌ی ویژگی‌ها می‌توانیم بگوییم: What is he like? یعنی او چه جور آدمی است؟",ex:"A: What is Sara like?\\nB: She is kind and patient.",dialog:"What is your friend like? — He is friendly and helpful."},
+{n:2,title:"Travel",fa:"سفر",emoji:"🧳",topic:"مکان‌ها و تجربه‌های سفر",words:[["travel","سفر کردن"],["journey","سفر"],["ticket","بلیت"],["airport","فرودگاه"],["museum","موزه"],["mountain","کوه"],["visit","بازدید کردن"],["souvenir","سوغاتی"]],grammar:"برای صحبت درباره‌ی برنامه یا قصد آینده از be going to + فعل ساده استفاده می‌کنیم. am / is / are با فاعل هماهنگ می‌شود.",ex:"I am going to visit Shiraz.\\nThey are going to travel by train.",dialog:"Where are you going to go? — I'm going to visit Isfahan."},
+{n:3,title:"Festivals and Ceremonies",fa:"جشن‌ها و مراسم",emoji:"🎉",topic:"مناسبت‌ها و رسم‌ها",words:[["celebrate","جشن گرفتن"],["festival","جشنواره"],["ceremony","مراسم"],["traditional","سنتی"],["guest","مهمان"],["decorate","تزئین کردن"],["special","ویژه"],["invite","دعوت کردن"]],grammar:"برای بیان کارهای همیشگی از حال ساده استفاده می‌کنیم. برای he / she / it معمولاً به فعل s یا es اضافه می‌شود.",ex:"We celebrate Nowruz in spring.\\nShe visits her grandparents on holidays.",dialog:"How do people celebrate Nowruz? — They visit family and friends."},
+{n:4,title:"Services",fa:"خدمات",emoji:"🏙️",topic:"مکان‌ها و خدمات شهری",words:[["post office","اداره‌ی پست"],["bank","بانک"],["hospital","بیمارستان"],["police station","کلانتری"],["fire station","ایستگاه آتش‌نشانی"],["pharmacy","داروخانه"],["send","فرستادن"],["borrow","قرض گرفتن"]],grammar:"برای درخواست مؤدبانه می‌توانیم از Can you ...? استفاده کنیم. برای پرسیدن مسیر: How can I get to ...? یعنی چطور می‌توانم به ... بروم؟",ex:"Can you help me, please?\\nHow can I get to the post office?",dialog:"Excuse me, where is the bank? — It's next to the bookstore."},
+{n:5,title:"Media",fa:"رسانه",emoji:"📱",topic:"رسانه‌ها و ارتباطات",words:[["newspaper","روزنامه"],["magazine","مجله"],["website","وب‌سایت"],["message","پیام"],["news","خبر"],["radio","رادیو"],["information","اطلاعات"],["online","آنلاین"]],grammar:"قیدهای تکرار مانند always, usually, sometimes و never برای بیان دفعات انجام کار به‌کار می‌روند. معمولاً پیش از فعل اصلی می‌آیند؛ اما بعد از فعل be قرار می‌گیرند.",ex:"I usually read the news online.\\nShe is always happy.",dialog:"How do you get the news? — I usually read it online."},
+{n:6,title:"Health and Injuries",fa:"سلامتی و آسیب‌ها",emoji:"🩺",topic:"سلامتی و توصیه‌های ساده",words:[["healthy","سالم"],["ill","بیمار"],["headache","سردرد"],["toothache","دندان‌درد"],["medicine","دارو"],["doctor","پزشک"],["rest","استراحت"],["exercise","ورزش"]],grammar:"برای توصیه دادن از should + شکل ساده‌ی فعل استفاده می‌کنیم. شکل منفی آن shouldn't است.",ex:"You should drink enough water.\\nYou shouldn't stay up late.",dialog:"What's the matter? — I have a headache."}
+];
+const quizzes=[
+["What is the opposite of lazy?","hard-working",["shy","hard-working","funny"]],
+["I ___ going to visit Tabriz.","am",["are","am","is"]],
+["We ___ Nowruz in spring.","celebrate",["celebrates","celebrating","celebrate"]],
+["Where can you send a letter?","post office",["museum","post office","hospital"]],
+["I usually read the ___.","news",["news","mountain","ticket"]],
+["You ___ see a doctor. (advice)","should",["should","are","has"]],
+["What is the meaning of 'patient'?","صبور",["صبور","تنبل","خجالتی"]],
+["She ___ going to travel.","is",["am","are","is"]],
+["A place where you can buy medicine is a ___.","pharmacy",["pharmacy","bank","airport"]],
+["'Souvenir' means ___.","سوغاتی",["بلیت","سوغاتی","روزنامه"]]
+];
+const units=document.getElementById('units');
+lessons.forEach((l,i)=>{let d=document.createElement('div');d.className='card unit';d.innerHTML=`<span class="emoji">${l.emoji}</span><div class="num">UNIT ${l.n}</div><h3>${l.title}</h3><p>${l.fa} • ${l.topic}</p><p style="margin-top:12px;color:#8b7cff">مشاهده‌ی درس ←</p>`;d.onclick=()=>openLesson(i);units.appendChild(d)});
+function showTab(id){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('show'));document.getElementById(id).classList.add('show');document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function openLesson(i){let l=lessons[i];document.getElementById('lessonContent').innerHTML=`<div class="lesson"><span class="pill">UNIT ${l.n} • ${l.fa}</span><h2>${l.emoji} ${l.title}</h2><p class="muted">${l.topic}</p><h3>📚 واژگان کلیدی</h3><div class="wordgrid">${l.words.map(w=>`<div class="word"><b>${w[0]}</b><small>${w[1]}</small></div>`).join('')}</div><h3>💡 نکته‌ی گرامری</h3><p>${l.grammar}</p><div class="example">${l.ex.replaceAll('\\n','<br>')}</div><h3>🗣️ مکالمه‌ی کوتاه</h3><p>${l.dialog}</p><p class="muted">پیشنهاد: واژه‌ها را با صدای بلند بخوان و برای هرکدام یک جمله‌ی جدید بساز.</p></div>`;showTab('lesson')}
+let all=[];lessons.forEach(l=>l.words.forEach(w=>all.push(w)));document.getElementById('allWords').innerHTML=all.map(w=>`<div class="word"><b>${w[0]}</b><small>${w[1]}</small></div>`).join('');
+const gs=[["صفات شخصیت","What is he like? — He is kind.","برای پرسیدن ویژگی‌های شخصیتی."],["آینده با going to","I am going to study tonight.","فاعل + am/is/are + going to + فعل ساده."],["حال ساده","She watches TV every evening.","برای عادت‌ها و واقعیت‌ها؛ در سوم‌شخص مفرد معمولاً s/es."],["درخواست و مسیر","Can you help me? / How can I get to the bank?","Can برای درخواست؛ How can I get to برای پرسیدن مسیر."],["قیدهای تکرار","I usually read books.","always, usually, sometimes, never؛ معمولاً قبل از فعل اصلی."],["توصیه با should","You should get some rest.","should + فعل ساده؛ shouldn't برای توصیه‌ی منفی."]];
+document.getElementById('grammarCards').innerHTML=gs.map(g=>`<div class="card"><span class="pill">GRAMMAR</span><h3>${g[0]}</h3><div class="example">${g[1]}</div><p class="muted">${g[2]}</p></div>`).join('');
+let score=0,answered=0;function renderQuiz(){score=0;answered=0;document.getElementById('quizArea').innerHTML=quizzes.map((q,i)=>`<div class="q"><p><b>${i+1}.</b> ${q[0]}</p><div class="opts">${q[2].map(o=>`<button onclick="answer(this,${i},'${o.replaceAll("'","\\'")}')">${o}</button>`).join('')}</div><div class="feedback" id="f${i}"></div></div>`).join('')+`<p id="result" class="pill">پاسخ داده‌شده: ۰ از ${quizzes.length}</p>`}
+function answer(btn,i,v){let parent=btn.parentElement;if(parent.dataset.done)return;parent.dataset.done='1';answered++;let good=v===quizzes[i][1];if(good){score++;btn.classList.add('correct')}else{btn.classList.add('wrong');[...parent.children].forEach(b=>{if(b.textContent===quizzes[i][1])b.classList.add('correct')})}document.getElementById('f'+i).textContent=good?'آفرین! پاسخ درست بود.':'پاسخ درست: '+quizzes[i][1];document.getElementById('result').textContent=`نتیجه: ${score} پاسخ درست از ${answered} پاسخ`;}
+function restartQuiz(){renderQuiz()}renderQuiz();
+</script></body></html>
